@@ -128,4 +128,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+ // FAQ Accordion Toggle Enhancement (runs immediately on page load)
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  faqItems.forEach(item => {
+      item.addEventListener("toggle", () => {
+          const icon = item.querySelector(".faq-icon");
+          if (icon) {
+              icon.textContent = item.open ? "−" : "+";
+          }
+
+          // Keep only one FAQ open at a time
+          if (item.open) {
+              faqItems.forEach(other => {
+                  if (other !== item && other.open) {
+                      other.open = false;
+                  }
+              });
+          }
+      });
+  });
 });
