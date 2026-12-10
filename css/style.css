@@ -633,6 +633,22 @@ a {
   list-style: none;
 }
 
+.faq-item:not([open]) .faq-answer {
+    display: none;
+}
+
+.faq-answer {
+    padding: 0 1.25rem 1rem 1.25rem; 
+    color: inherit;
+    line-height: 1.5;
+}
+
+/* Force hide answer when <details> is closed */
+details.faq-item:not([open]) .faq-answer {
+    display: none !important;
+}
+
+
 /*PRIVACY POLICY PAGE*/
 .policy-content {
   font-family: "Space Mono", monospace;
